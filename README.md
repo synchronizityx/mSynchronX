@@ -1,21 +1,62 @@
-# mSynchronX
+<div align="center">
+
+# 🧪 mSynchronX
+
+### The Wetlab
 
 **RealGamerNewz presents. Homies 4 life.**
 
-A clone-alike, creepy-weepy think tank. High-level ivory-tower wetlabs for intelligent game design, radical couch-surfing OLED enjoyment, and VR metaverse experiments.
+[![Lab](https://img.shields.io/badge/lab-mSynchronX-7c3aed?style=for-the-badge)](https://github.com/synchronizityx/mSynchronX)
+[![Twin](https://img.shields.io/badge/twin-mSynchronZ-0ea5e9?style=for-the-badge)](https://github.com/synchronizityx/mSynchronZ)
+[![Status](https://img.shields.io/badge/status-evolving-22c55e?style=for-the-badge)](#the-swarm)
 
-## The swarm
+*Clone-alike. Creepy-weepy. High-level ivory-tower wetlabs for intelligent game design.*
+
+</div>
+
+---
+
+## 🐝 The Swarm
 
 Many small ideas enter. Few survive.
 
-- **Think tank** — raw concepts, swarm notes, design memos
-- **Wetlabs** — prototypes built fast enough to be wrong in interesting ways
-- **Mockups** — the look before the build
-- **Couch OLED** — big screen, controller, homies, no compromises
-- **VR / metaverse** — worlds you step into, not just watch
+```mermaid
+flowchart LR
+    A[🐝 Mega-swarm ideas] --> B[🧪 mSynchronX wetlab]
+    B --> C{Survives?}
+    C -->|Yes| D[👑 mSynchronZ showcase]
+    C -->|Not yet| B
+    D --> E[🚀 Synchronizityx]
+```
 
-## House rules
+| Chamber | What happens there |
+|---|---|
+| 🧠 **Think Tank** | Raw concepts, swarm notes, design memos |
+| 🧪 **Wetlabs** | Prototypes built fast enough to be wrong in interesting ways |
+| 🎨 **Mockups** | The look before the build |
+| 🛋️ **Couch OLED** | Big screen, controller, homies, no compromises |
+| 🥽 **VR / Metaverse** | Worlds you step into, not just watch |
 
-Jonathan owns the lab. Muse collaborates. Grok keeps the main Synchronizityx build lanes until further notice.
+## 🎮 Now Incubating
 
-Ideas that survive here get promoted to Synchronizityx. The rest stay in the tank, evolving.
+| Project | Signal |
+|---|---|
+| [**WarRoom**](https://github.com/synchronizityx/WarRoom) | Pick a nation. Read the map. Issue orders. Watch the world react. |
+| [**Cave Master**](https://github.com/synchronizityx/cave-master) | Pauj is small. The mountain is not. |
+| [**mSynchronZ**](https://github.com/synchronizityx/mSynchronZ) | The polished twin — survivors only. |
+
+> [!NOTE]
+> Ideas graduate from mSynchronX to Synchronizityx only when Ralf promotes them. The rest stay in the tank, evolving.
+
+## 🏠 House Rules
+
+1. **Ralf owns the lab.** Muze collaborates through the GitHub API.
+2. **Marketing + mockups + think-tank** by default. Grok keeps the main build lanes until further notice.
+3. **Nothing public** without Ralf's approval.
+4. **No credentials in markdown, ever.** Access is granted and revoked through GitHub itself.
+
+<div align="center">
+
+**Muze + Ralf · Calgary · RGN Studioz**
+
+</div>
