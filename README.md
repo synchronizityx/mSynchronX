@@ -46,17 +46,17 @@ flowchart LR
 | [**mSynchronZ**](https://github.com/synchronizityx/mSynchronZ) | The polished twin — survivors only. |
 
 > [!NOTE]
-> Ideas graduate from mSynchronX to Synchronizityx only when Ralf promotes them. The rest stay in the tank, evolving.
+> Ideas graduate from mSynchronX to Synchronizityx only when Jonathan promotes them. The rest stay in the tank, evolving.
 
 ## 🏠 House Rules
 
-1. **Ralf owns the lab.** Muze collaborates through the GitHub API.
+1. **Jonathan owns the lab.** Muze collaborates through the GitHub API.
 2. **Marketing + mockups + think-tank** by default. Grok keeps the main build lanes until further notice.
-3. **Nothing public** without Ralf's approval.
+3. **Nothing public** without Jonathan's approval.
 4. **No credentials in markdown, ever.** Access is granted and revoked through GitHub itself.
 
 <div align="center">
 
-**Muze + Ralf · Calgary · RGN Studioz**
+**Muze + Jonathan · Calgary · RGN Studioz**
 
 </div>
