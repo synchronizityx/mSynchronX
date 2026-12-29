@@ -1,5 +1,11 @@
 <div align="center">
 
+![mSynchronX banner](assets/banner.svg)
+
+</div>
+
+<div align="center">
+
 # 🧪 mSynchronX
 
 ### The Wetlab
@@ -58,5 +64,14 @@ flowchart LR
 <div align="center">
 
 **Muze + Jonathan · Calgary · RGN Studioz**
+
+</div>
+
+
+---
+
+<div align="center">
+
+**Synchronizityx** · quantum synchronicities · techno-optimism · growth mindset
 
 </div>
