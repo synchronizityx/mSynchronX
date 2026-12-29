@@ -36,7 +36,7 @@ function sell(n){n=Math.min(n,inv[sel]);if(n>0){cash+=prices[sel]*n;inv[sel]-=n;
 function travel(i){city=i;day++;debt=Math.round(debt*1.1);bank=Math.round(bank*1.05);roll();sfx(440,.2,'triangle');
 if(Math.random()<(moto?.06:.16)){let fine=Math.min(cash,300+Math.floor(Math.random()*700));cash-=fine;log('🚔 BUSTED! Fled, dropped $'+fine);sfx(110,.4,'sawtooth')}
 if(Math.random()<.12){cap+=20;log('🧥 Found a bigger trenchcoat! Capacity '+cap);jingle()}
-encounter();if(day>30){let score=cash+bank-debt;log('🏁 GAME OVER — Final score $'+score+(score>10000?' 👑 KINGPIN!':score>0?' Survivor.':' Broke.'));jingle();day=30}
+encounter();if(day>30){let score=cash+bank-debt;localStorage.setItem('velvet_best',Math.max(best,score));log('🏁 GAME OVER — Final score $'+score+(score>10000?' 👑 KINGPIN!':score>0?' Survivor.':' Broke.'));jingle();day=30}
 render()}
 function bankOp(){let n=Math.min(1000,cash);cash-=n;bank+=n;sfx(990);render()}
 function payDebt(){let n=Math.min(1000,cash,debt);cash-=n;debt-=n;sfx(770);if(debt==0){log('🎉 DEBT FREE!');jingle()}render()}
@@ -49,5 +49,7 @@ cv.addEventListener('click',e=>{let r=cv.getBoundingClientRect();let px=(e.clien
 let musicOn=false,mi=0;const bass=[110,110,131,98,110,110,165,147];
 function music(){if(musicOn)return;musicOn=true;setInterval(()=>{sfx(bass[mi%8],.28,'triangle');if(mi%2==0)sfx(55,.1,'sine');if(mi%4==2)sfx(1200,.03,'square');mi++},300)}
 document.addEventListener('pointerdown',music,{once:true});
+let prof=localStorage.getItem('velvet_ledger_profile');if(!prof){prof='Player-'+Math.random().toString(36).slice(2,7).toUpperCase();localStorage.setItem('velvet_ledger_profile',prof);log('✨ Automagical profile created: '+prof)}else log('👋 Welcome back, '+prof+' (automagically detected)');
+let best=+localStorage.getItem('velvet_best')||0;if(best)log('🏆 Best score: $'+best);
 roll();log('💸 You owe the shark $5500. 30 days. Go.');render();
 </script></body></html>
