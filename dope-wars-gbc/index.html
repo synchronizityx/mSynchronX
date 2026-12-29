@@ -3,22 +3,25 @@ const bg=new Image();bg.src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 const cv=document.getElementById('c'),x=cv.getContext('2d');x.imageSmoothingEnabled=false;
 const CITIES=['Bronx','Brooklyn','Queens','Manhattan','Harlem','Coney Island'];
 const GOODS=[{n:'Weed',lo:300,hi:900},{n:'Hash',lo:500,hi:1400},{n:'Acid',lo:1000,hi:3500},{n:'Ecstasy',lo:1500,hi:4500},{n:'Speed',lo:800,hi:2500},{n:'Heroin',lo:5000,hi:14000},{n:'Cocaine',lo:15000,hi:30000},{n:'Ludes',lo:100,hi:600}];
-let day=1,cash=2000,debt=5500,bank=0,city=0,cap=100,prices=[],inv=GOODS.map(()=>0),sel=0,ac;
+let qty=1,moto=false,day=1,cash=2000,debt=5500,bank=0,city=0,cap=100,prices=[],inv=GOODS.map(()=>0),sel=0,ac;
 function sfx(f,d=.12,type='square'){if(!ac)ac=new AudioContext();let o=ac.createOscillator(),g=ac.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.06,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(g);g.connect(ac.destination);o.start();o.stop(ac.currentTime+d)}
 function jingle(){[523,659,784,1046].forEach((f,i)=>setTimeout(()=>sfx(f,.18),i*130))}
 function log(m){let el=document.getElementById('log');el.innerHTML+=m+'<br>';el.scrollTop=9999}
 function roll(){prices=GOODS.map(g=>Math.round(g.lo+Math.random()*(g.hi-g.lo)));if(Math.random()<.18){let i=Math.floor(Math.random()*8);prices[i]=Math.round(prices[i]*(Math.random()<.5?.35:2.6));log('🔥 '+GOODS[i].n+' prices '+(prices[i]<GOODS[i].lo?'CRASHED!':'SPIKED!'))}}
 function held(){return inv.reduce((a,b)=>a+b,0)}
 function render(){document.getElementById('hud').innerHTML=`<b style="color:#0f380f">Day ${day}/30 · ${CITIES[city]} · Cash $${cash} · Bank $${bank} · Debt $${debt} · Trench ${held()}/${cap}</b>`;
-let b='';GOODS.forEach((g,i)=>{b+=`<button onclick="sel=${i};render()">${i==sel?'▶':''}${g.n} $${prices[i]} (${inv[i]})</button>`});
-b+=`<br><button onclick="buy(1)">Buy 1</button><button onclick="buy(10)">Buy 10</button><button onclick="sell(1)">Sell 1</button><button onclick="sell(10)">Sell 10</button><br>`;
-CITIES.forEach((c,i)=>{if(i!=city)b+=`<button onclick="travel(${i})">🚇 ${c}</button>`});
-b+=`<br><button onclick="bankOp()">🏦 Bank $1000</button><button onclick="payDebt()">🦈 Pay Debt $1000</button><button onclick="loan()">🦈 Borrow $1000</button>`;
+let b=`<div style="background:#306230;border-radius:999px;padding:8px;color:#e0f8d0"><button onclick="spin(-1)">◀</button> <b style="font-size:18px">${GOODS[sel].n}</b> $${prices[sel]} · holding ${inv[sel]} <button onclick="spin(1)">▶</button></div>`;
+b+=`<div>Qty <button onclick="qty=Math.max(1,qty-1);render()">−</button> <b style="color:#0f380f">${qty}</b> <button onclick="qty++;render()">+</button> <button onclick="buy(qty)">BUY</button><button onclick="sell(qty)">SELL</button><button onclick="buy(999)">MAX</button></div>`;
+b+=`<div>`;CITIES.forEach((c,i)=>{if(i!=city)b+=`<button onclick="travel(${i})">🚇 ${c}</button>`});b+=`</div>`;
+b+=`<div><button onclick="bankOp()">🏦 Bank</button><button onclick="payDebt()">🦈 Pay</button><button onclick="loan()">🦈 Borrow</button>${moto?'':'<button onclick="buyMoto()">🏍️ Motorcycle $8000</button>'}<button onclick="plane()">✈️ Overseas $3000</button></div>`;
 document.getElementById('btns').innerHTML=b;draw()}
-function buy(n){let cost=prices[sel]*n;if(cash>=cost&&held()+n<=cap){cash-=cost;inv[sel]+=n;sfx(880);log('Bought '+n+' '+GOODS[sel].n)}else{sfx(160);log('❌ No cash/space')}render()}
+function spin(d){sel=(sel+d+8)%8;sfx(660,.06);render()}
+function buyMoto(){if(cash>=8000){cash-=8000;moto=true;cap+=50;log('🏍️ Motorcycle! +50 capacity, travel is safer');jingle()}else log('❌ Need $8000');render()}
+function plane(){if(cash<3000){log('❌ Need $3000 ticket');return}cash-=3000;day++;log('✈️ Overseas run! Cheap supply, smuggle risk both ways…');if(Math.random()<.35){let fine=Math.min(cash,1000+Math.floor(Math.random()*2000));cash-=fine;inv=inv.map(v=>Math.floor(v/2));log('🛃 CUSTOMS! Lost half your stash + $'+fine)}else{let i=Math.floor(Math.random()*8);let n=Math.min(cap-held(),20);inv[i]+=n;log('🎉 Smuggled '+n+' '+GOODS[i].n+' home free!');jingle()}roll();render()}
+function buy(n){if(n>90)n=Math.min(cap-held(),Math.floor(cash/prices[sel]));let cost=prices[sel]*n;if(cash>=cost&&held()+n<=cap){cash-=cost;inv[sel]+=n;sfx(880);log('Bought '+n+' '+GOODS[sel].n)}else{sfx(160);log('❌ No cash/space')}render()}
 function sell(n){n=Math.min(n,inv[sel]);if(n>0){cash+=prices[sel]*n;inv[sel]-=n;sfx(1320);log('Sold '+n+' '+GOODS[sel].n)}render()}
 function travel(i){city=i;day++;debt=Math.round(debt*1.1);bank=Math.round(bank*1.05);roll();sfx(440,.2,'triangle');
-if(Math.random()<.16){let fine=Math.min(cash,300+Math.floor(Math.random()*700));cash-=fine;log('🚔 BUSTED! Fled, dropped $'+fine);sfx(110,.4,'sawtooth')}
+if(Math.random()<(moto?.06:.16)){let fine=Math.min(cash,300+Math.floor(Math.random()*700));cash-=fine;log('🚔 BUSTED! Fled, dropped $'+fine);sfx(110,.4,'sawtooth')}
 if(Math.random()<.12){cap+=20;log('🧥 Found a bigger trenchcoat! Capacity '+cap);jingle()}
 if(day>30){let score=cash+bank-debt;log('🏁 GAME OVER — Final score $'+score+(score>10000?' 👑 KINGPIN!':score>0?' Survivor.':' Broke.'));jingle();day=30}
 render()}
