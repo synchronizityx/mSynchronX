@@ -33,5 +33,6 @@ function draw(){let im=pre[city];if(im.complete)x.drawImage(im,0,0,320,200);else
 addEventListener('keydown',e=>{if(e.key=='ArrowDown')sel=(sel+1)%8;if(e.key=='ArrowUp')sel=(sel+7)%8;if(e.key=='Enter')buy(1);if(e.key==' ')sell(1);render()});
 let tx=0;document.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{passive:true});document.addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>12)spin(dx<0?1:-1)},{passive:true});let mx=0;document.addEventListener('mousedown',e=>mx=e.clientX);document.addEventListener('mouseup',e=>{let dx=e.clientX-mx;if(Math.abs(dx)>12)spin(dx<0?1:-1)});
 document.addEventListener('click',e=>{if(e.target.id=='susan'||e.target.closest&&e.target.closest('#susan')){let n;do{n=Math.floor(Math.random()*6)}while(n==city);travel(n)}});
+cv.addEventListener('click',e=>{let r=cv.getBoundingClientRect();let px=(e.clientX-r.left)/r.width*320,py=(e.clientY-r.top)/r.height*288;if(py>225){let col=px>160?1:0,row=Math.floor((py-225)/15);let i=row*2+col;if(i>=0&&i<8){sel=i;buy(1);floatPlus(e)}}});
 roll();log('💸 You owe the shark $5500. 30 days. Go.');render();
 </script></body></html>
